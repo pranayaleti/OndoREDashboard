@@ -19,8 +19,10 @@ import { companyInfo } from "@/constants/companyInfo"
 import { cn } from "@/lib/utils"
 
 /** Seeded demo users (npm run seed in OndoREBackend). Shown only in dev or demo deployments. */
-const DEMO_PASSWORD = import.meta.env.VITE_DEMO_PASSWORD ?? ""
 const ENABLE_PUBLIC_DEMO = import.meta.env.DEV || import.meta.env.VITE_ENABLE_PUBLIC_DEMO === "true"
+// Read the password only when the demo is enabled. Vite inlines import.meta.env.* at build time,
+// so a bare read would ship the password in every production bundle even when the UI never shows it.
+const DEMO_PASSWORD = ENABLE_PUBLIC_DEMO ? (import.meta.env.VITE_DEMO_PASSWORD ?? "") : ""
 
 const REFERRAL_SESSION_KEY = "ondo_referral_code"
 type LoginRole = "manager" | "owner" | "tenant" | "maintenance"

@@ -2,7 +2,7 @@ import { getCurrentLocale } from "@/lib/locale-format";
 
 export const companyInfo = {
   name: "Ondo Real Estate",
-  email: "pranay1917@gmail.com",
+  email: "ondorealestate@gmail.com",
   calendlyUrl: "https://calendly.com/scheduleondo/30min",
   timezoneAbbr: "MST",
   timezoneIANA: "America/Denver",
@@ -102,7 +102,7 @@ export const companyInfo = {
   },
 
   // Sales email (separate from contact email)
-  salesEmail: "pranay1917@gmail.com",
+  salesEmail: "ondorealestate@gmail.com",
 
   // Form placeholders
   placeholders: {
